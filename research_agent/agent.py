@@ -39,7 +39,9 @@ def wikipedia_tool(query: str) -> str:
         return summary
     except wikipedia.exceptions.DisambiguationError as e:
         # Handle cases where a query is ambiguous (e.g., "Java")
-        return f"The query '{query}' is ambiguous. Please be more specific. Options: {e.options[:3]}"
+        return (
+            f"The query '{query}' is ambiguous. Please be more specific. Options: {e.options[:3]}"
+        )
     except wikipedia.exceptions.PageError:
         # Handle cases where the page does not exist
         return f"Sorry, I could not find a Wikipedia page for '{query}'."
@@ -69,9 +71,7 @@ def arxiv_tool(query: str) -> str:
         client = arxiv.Client()
 
         # Define the search parameters
-        search = arxiv.Search(
-            query=query, max_results=2, sort_by=arxiv.SortCriterion.Relevance
-        )
+        search = arxiv.Search(query=query, max_results=2, sort_by=arxiv.SortCriterion.Relevance)
         results = []
         # Use the client to execute the search and get the results
         for result in client.results(search):
